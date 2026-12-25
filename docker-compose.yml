@@ -94,6 +94,9 @@ services:
   egress-proxy:
     image: ubuntu/squid:7.2-26.04_stable@sha256:70dc38bde1704c88ec1d8c1e05a915f88ea0530236468b53b19942aafa264698
     container_name: smb-egress-proxy
+    # Run Squid directly as non-root UID 584792 (_daemon_), bypassing Pebble on read_only rootfs.
+    entrypoint: ["/usr/local/bin/entrypoint.sh"]
+    command: ["-f", "/etc/squid/squid.conf", "-NYC"]
     volumes:
       - ./config/squid_allowlist.conf:/etc/squid/squid.conf:ro
     networks:
@@ -102,22 +105,19 @@ services:
     read_only: true
     tmpfs:
       - /tmp:mode=1777
-      - /var/log/squid:uid=13,gid=13,mode=0755
-      - /var/spool/squid:uid=13,gid=13,mode=0755
+      - /run:uid=584792,gid=584792,mode=0755
+      - /var/log/squid:uid=584792,gid=584792,mode=0755
+      - /var/spool/squid:uid=584792,gid=584792,mode=0755
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - SETUID
-      - SETGID
-      - DAC_OVERRIDE
     security_opt:
       - no-new-privileges:true
     pids_limit: 128
     mem_limit: 256m
     logging: *default-logging
     healthcheck:
-      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/3128' >/dev/null 2>&1 || exit 1"]
+      # 0x0C38 = TCP port 3128 (ubuntu/squid rock omits bash).
+      test: ["CMD-SHELL", "grep -qi ':0C38 ' /proc/net/tcp /proc/net/tcp6 || exit 1"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -143,6 +143,8 @@ services:
       MAX_PENDING_STOCK_QUERIES: ${MAX_PENDING_STOCK_QUERIES:-500}
       HTTP_PROXY: http://egress-proxy:3128
       HTTPS_PROXY: http://egress-proxy:3128
+      NO_PROXY: 127.0.0.1,localhost,airgap-db
+      no_proxy: 127.0.0.1,localhost,airgap-db
       # Custom DB passwords should be hex/alphanumeric (or URL-encoded for DSNs).
       AIRGAP_DB_DSN: postgresql://ai1_writer:${AI1_DB_PASSWORD}@airgap-db:5432/smb_airgap
       RAG_DOCS_DIR: /data/rag
@@ -168,7 +170,7 @@ services:
     mem_limit: 512m
     logging: *default-logging
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).read()"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:8001/health', timeout=3).read()"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -204,6 +206,7 @@ services:
       - ALL
     cap_add:
       - CHOWN
+      - FOWNER
       - SETUID
       - SETGID
       - DAC_OVERRIDE
