@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
+*.conf text eol=lf
+*.command text eol=lf
+*.bat text eol=crlf
+Dockerfile text eol=lf
+docker-compose.yml text eol=lf

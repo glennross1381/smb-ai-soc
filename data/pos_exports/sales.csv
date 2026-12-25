@@ -1,0 +1,7 @@
+date,sku,item_name,units_sold,stock_on_hand,unit_cost_usd,reorder_point,supplier
+2026-11-10,SKU-BRAKE-01,Ceramic Brake Pad Set,14,18,42.50,35,Apex Auto Supply
+2026-11-11,SKU-BRAKE-01,Ceramic Brake Pad Set,12,18,42.50,35,Apex Auto Supply
+2026-11-12,SKU-FILTER-09,Synthetic Oil Filter Pack,8,65,9.25,25,Apex Auto Supply
+2026-11-13,SKU-BATTERY-04,AGM 12V Battery,6,5,145.00,12,VoltCore Wholesale
+2026-11-14,SKU-BATTERY-04,AGM 12V Battery,5,5,145.00,12,VoltCore Wholesale
+2026-11-15,SKU-TIRE-17,All-Season Radial 225/65R17,22,4,132.00,20,Summit Tire Dist

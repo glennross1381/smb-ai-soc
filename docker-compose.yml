@@ -1,0 +1,415 @@
+# All-in-One Small Business AI & Security System
+# Defense-in-Depth Network & Port Segmentation Blueprint
+#
+# Security Guarantees:
+#   1. ONLY `reverse-proxy` exposes an external host port (443).
+#   2. `edge_dmz`, `handoff_airgap`, `internal_ops_net`, and `local_llm_net` are `internal: true`.
+#   3. `ai1-customer-service` reaches Cloud LLM APIs ONLY through `egress-proxy` allowlist
+#      (Squid restricts CONNECT strictly to ai1-customer-service's static IP on `edge_dmz`).
+#   4. `local-llm` binds strictly to loopback (127.0.0.1:11435) for host Watchdog + internal network.
+#   5. `mini-soc-watchdog` runs OUTSIDE Docker at the host level so compromised containers cannot blind it.
+#   6. `ai2-inventory` and `ai3-accounting` use the enqueue-only Postgres role (`internal_enqueue`),
+#      which cannot UPDATE `hitl_approvals`, forge non-PENDING rows, or INSERT `executed_orders`.
+#      Only `orchestrator` holds `internal_ops`.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+networks:
+  public_edge:
+    driver: bridge
+  edge_dmz:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.10.0/28
+  handoff_airgap:
+    driver: bridge
+    internal: true
+  internal_ops_net:
+    driver: bridge
+    internal: true
+  local_llm_net:
+    driver: bridge
+    internal: true
+  host_loopback_edge:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+      com.docker.network.bridge.enable_icc: "false"
+
+volumes:
+  airgap_pgdata:
+  ollama_models:
+  soc_tenants_data:
+  audit_log_data:
+
+services:
+  # ==========================================================================
+  # PERIMETER: ONLY EXTERNALLY EXPOSED ENTRYPOINT (PORT 443) + EGRESS ALLOWLIST
+  # ==========================================================================
+  reverse-proxy:
+    image: nginx:1.27-alpine
+    container_name: smb-reverse-proxy
+    ports:
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    networks:
+      - public_edge
+      - edge_dmz
+    depends_on:
+      ai1-customer-service:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+      - CHOWN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 128m
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-check-certificate -qO- https://127.0.0.1:443/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  egress-proxy:
+    image: ubuntu/squid:7.2-26.04_stable@sha256:70dc38bde1704c88ec1d8c1e05a915f88ea0530236468b53b19942aafa264698
+    container_name: smb-egress-proxy
+    volumes:
+      - ./config/squid_allowlist.conf:/etc/squid/squid.conf:ro
+    networks:
+      - public_edge
+      - edge_dmz
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+      - /var/log/squid:uid=13,gid=13,mode=0755
+      - /var/spool/squid:uid=13,gid=13,mode=0755
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/3128' >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # ==========================================================================
+  # AI-1: PUBLIC CUSTOMER SERVICE (CLOUD LLM API ONLY VIA ALLOWLIST PROXY)
+  # ==========================================================================
+  ai1-customer-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smb-ai1-customer
+    command: ["python", "-m", "smb_ai_soc.ai1_customer", "--serve", "--port", "8001"]
+    environment:
+      AGENT_ROLE: ai1_customer_service
+      CLOUD_LLM_PROVIDER: gemini
+      CLOUD_LLM_MODEL: ${CLOUD_LLM_MODEL:-gemini-3.1-flash-lite}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      DAILY_CLOUD_CALL_LIMIT: ${DAILY_CLOUD_CALL_LIMIT:-250}
+      DAILY_CLOUD_CHAR_LIMIT: ${DAILY_CLOUD_CHAR_LIMIT:-300000}
+      MAX_PENDING_STOCK_QUERIES: ${MAX_PENDING_STOCK_QUERIES:-500}
+      HTTP_PROXY: http://egress-proxy:3128
+      HTTPS_PROXY: http://egress-proxy:3128
+      # Custom DB passwords should be hex/alphanumeric (or URL-encoded for DSNs).
+      AIRGAP_DB_DSN: postgresql://ai1_writer:${AI1_DB_PASSWORD}@airgap-db:5432/smb_airgap
+      RAG_DOCS_DIR: /data/rag
+    volumes:
+      - ${SMB_RAG_DOCS_DIR:-./data/rag_docs}:/data/rag:ro
+    networks:
+      edge_dmz:
+        ipv4_address: 172.28.10.10
+      handoff_airgap: {}
+    depends_on:
+      egress-proxy:
+        condition: service_healthy
+      airgap-db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+  # ==========================================================================
+  # AIR-GAPPED HANDOFF DATABASE / QUEUE (ROLE-ENFORCED BOUNDARY)
+  # ==========================================================================
+  airgap-db:
+    image: postgres:16-alpine
+    container_name: smb-airgap-db
+    environment:
+      POSTGRES_DB: smb_airgap
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPER_PASSWORD:?Set POSTGRES_SUPER_PASSWORD via scripts/bootstrap_secrets.sh}
+      AI1_DB_PASSWORD: ${AI1_DB_PASSWORD:?Set AI1_DB_PASSWORD via scripts/bootstrap_secrets.sh}
+      AI2_RO_DB_PASSWORD: ${AI2_RO_DB_PASSWORD:?Set AI2_RO_DB_PASSWORD via scripts/bootstrap_secrets.sh}
+      ENQUEUE_DB_PASSWORD: ${ENQUEUE_DB_PASSWORD:?Set ENQUEUE_DB_PASSWORD via scripts/bootstrap_secrets.sh}
+      OPS_DB_PASSWORD: ${OPS_DB_PASSWORD:?Set OPS_DB_PASSWORD via scripts/bootstrap_secrets.sh}
+    volumes:
+      - airgap_pgdata:/var/lib/postgresql/data
+      - ./db/init_roles.sql:/docker-entrypoint-initdb.d/01_init_roles.sql:ro
+      - ./db/sync_role_passwords.sh:/docker-entrypoint-initdb.d/02_sync_role_passwords.sh:ro
+    networks:
+      - handoff_airgap
+      - internal_ops_net
+    read_only: true
+    tmpfs:
+      - /var/run/postgresql:mode=1777
+      - /tmp:mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d smb_airgap"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # ==========================================================================
+  # LOCAL SYSTEM LLM (LOOPBACK + INTERNAL VIRTUAL NETWORK ONLY)
+  # ==========================================================================
+  local-llm:
+    image: ollama/ollama:0.40.26@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
+    container_name: smb-local-llm
+    ports:
+      - "127.0.0.1:11435:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - local_llm_net
+      - host_loopback_edge
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: ${LOCAL_LLM_MEM_LIMIT:-16g}
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  # ==========================================================================
+  # AI-2: INVENTORY AGENT (LOCAL LLM + THRESHOLD GATED + ENQUEUE-ONLY DB ROLE)
+  # ==========================================================================
+  ai2-inventory:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smb-ai2-inventory
+    command: ["python", "-m", "smb_ai_soc.ai2_inventory"]
+    environment:
+      AGENT_ROLE: ai2_inventory
+      LOCAL_LLM_URL: http://local-llm:11434
+      LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-qwen2.5:14b}
+      LOCAL_LLM_TIMEOUT_SEC: ${LOCAL_LLM_TIMEOUT_SEC:-60}
+      INTERNAL_DB_DSN: postgresql://internal_enqueue:${ENQUEUE_DB_PASSWORD}@airgap-db:5432/smb_airgap
+      CALENDAR_RO_DB_DSN: postgresql://ai2_calendar_ro:${AI2_RO_DB_PASSWORD}@airgap-db:5432/smb_airgap
+      POS_DATA_DIR: /data/pos
+      POLL_INTERVAL_SEC: ${POLL_INTERVAL_SEC:-1}
+      MAX_PO_UNITS_PER_SKU: ${MAX_PO_UNITS_PER_SKU:-250}
+      MAX_PO_AMOUNT_USD: ${MAX_PO_AMOUNT_USD:-2500.00}
+      MONTHLY_PARTS_BUDGET_USD: ${MONTHLY_PARTS_BUDGET_USD:-4500.00}
+      MAX_PENDING_STOCK_QUERIES: ${MAX_PENDING_STOCK_QUERIES:-500}
+    volumes:
+      - ${SMB_POS_DATA_DIR:-./data/pos_exports}:/data/pos:ro
+    networks:
+      - internal_ops_net
+      - local_llm_net
+    depends_on:
+      airgap-db:
+        condition: service_healthy
+      local-llm:
+        condition: service_started
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib; assert 'ai2_inventory' in pathlib.Path('/proc/1/cmdline').read_text()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+  # ==========================================================================
+  # AI-3: ACCOUNTING AGENT (LOCAL LLM + STRICT :ro FEEDS + ENQUEUE-ONLY DB ROLE)
+  # ==========================================================================
+  ai3-accounting:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smb-ai3-accounting
+    command: ["python", "-m", "smb_ai_soc.ai3_accounting"]
+    environment:
+      AGENT_ROLE: ai3_accounting
+      LOCAL_LLM_URL: http://local-llm:11434
+      LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-qwen2.5:14b}
+      LOCAL_LLM_TIMEOUT_SEC: ${LOCAL_LLM_TIMEOUT_SEC:-60}
+      INTERNAL_DB_DSN: postgresql://internal_enqueue:${ENQUEUE_DB_PASSWORD}@airgap-db:5432/smb_airgap
+      BANK_DATA_DIR: /data/bank
+      MONTHLY_PARTS_BUDGET_USD: ${MONTHLY_PARTS_BUDGET_USD:-4500.00}
+    volumes:
+      - ${SMB_BANK_DATA_DIR:-./data/bank_csvs}:/data/bank:ro
+    networks:
+      - internal_ops_net
+      - local_llm_net
+    depends_on:
+      airgap-db:
+        condition: service_healthy
+      local-llm:
+        condition: service_started
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib; assert 'ai3_accounting' in pathlib.Path('/proc/1/cmdline').read_text()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+  # ==========================================================================
+  # INTERNAL ORCHESTRATOR & HITL GATEWAY (LOOPBACK OWNER CONSOLE ONLY)
+  # ==========================================================================
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smb-orchestrator
+    command: ["python", "-m", "smb_ai_soc.orchestrator", "--web", "--host", "0.0.0.0", "--port", "8091", "--allow-container-bind"]
+    environment:
+      AGENT_ROLE: orchestrator
+      RUNNING_IN_DOCKER: "1"
+      LOCAL_LLM_URL: http://local-llm:11434
+      LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-qwen2.5:14b}
+      LOCAL_LLM_TIMEOUT_SEC: ${LOCAL_LLM_TIMEOUT_SEC:-60}
+      INTERNAL_DB_DSN: postgresql://internal_ops:${OPS_DB_PASSWORD}@airgap-db:5432/smb_airgap
+      CALENDAR_RO_DB_DSN: postgresql://ai2_calendar_ro:${AI2_RO_DB_PASSWORD}@airgap-db:5432/smb_airgap
+      POS_DATA_DIR: /data/pos
+      BANK_DATA_DIR: /data/bank
+      RAG_DOCS_DIR: /data/rag
+      SMB_PROFILES_DIR: /data/profiles
+      SOC_TELEMETRY_ROOT: /var/lib/smb-soc/tenants
+      AUDIT_LOG_DIR: /var/lib/smb-soc/audit
+      MAX_PO_UNITS_PER_SKU: ${MAX_PO_UNITS_PER_SKU:-250}
+      MAX_PO_AMOUNT_USD: ${MAX_PO_AMOUNT_USD:-2500.00}
+      MONTHLY_PARTS_BUDGET_USD: ${MONTHLY_PARTS_BUDGET_USD:-4500.00}
+      DAILY_CLOUD_CALL_LIMIT: ${DAILY_CLOUD_CALL_LIMIT:-250}
+      DAILY_CLOUD_CHAR_LIMIT: ${DAILY_CLOUD_CHAR_LIMIT:-300000}
+      MAX_PENDING_STOCK_QUERIES: ${MAX_PENDING_STOCK_QUERIES:-500}
+      SOC_SNAPSHOT_BUFFER_SIZE: ${SOC_SNAPSHOT_BUFFER_SIZE:-3}
+      SOC_ALERT_COOLDOWN_SEC: ${SOC_ALERT_COOLDOWN_SEC:-300}
+      # Leaves fail-closed ephemeral token fallback active if unset in dev/test.
+      OWNER_API_TOKEN: ${OWNER_API_TOKEN:-}
+    ports:
+      - "127.0.0.1:8091:8091"
+    volumes:
+      - ${SMB_POS_DATA_DIR:-./data/pos_exports}:/data/pos:ro
+      - ${SMB_BANK_DATA_DIR:-./data/bank_csvs}:/data/bank:ro
+      - ${SMB_RAG_DOCS_DIR:-./data/rag_docs}:/data/rag:ro
+      - ./data/profiles:/data/profiles:ro
+      - soc_tenants_data:/var/lib/smb-soc/tenants
+      - audit_log_data:/var/lib/smb-soc/audit
+    networks:
+      - internal_ops_net
+      - local_llm_net
+      - host_loopback_edge
+    depends_on:
+      airgap-db:
+        condition: service_healthy
+      local-llm:
+        condition: service_started
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 768m
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped

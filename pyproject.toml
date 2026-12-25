@@ -1,0 +1,20 @@
+[project]
+name = "smb-ai-soc"
+version = "0.1.0"
+description = "Defense-in-depth All-in-One Small Business AI & Security System prototype"
+requires-python = ">=3.11"
+dependencies = [
+    "ai-security-gate @ https://github.com/glennross1381/ai_security_gate/archive/refs/tags/v1.2.1.tar.gz",
+    "google-genai>=3.2.0",
+    "psutil>=6.0.0",
+    "psycopg[binary]>=3.2.0",
+    "pydantic>=2.8.0",
+    "requests>=2.32.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

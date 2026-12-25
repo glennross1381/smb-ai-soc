@@ -1,0 +1,65 @@
+[
+  {
+    "id": "epoxy_resin_coasters",
+    "name": "Epoxy Resin Coaster Set",
+    "keywords": ["resin", "coaster", "coasters", "epoxy", "pouring", "geode", "trinket tray"],
+    "summary": "Create glossy, durable custom coasters - choose a clear/botanical starter kit or add metallic mica swirls.",
+    "options": [
+      {
+        "name": "Option A: Beginner Clear/Botanical Coaster Bundle",
+        "price_estimate": "$48 - $60",
+        "description": "Crystal 2-Part Epoxy Resin 32oz Kit + Silicone Hexagon Coaster 4-Pack Mold (makes 8-12 coasters).",
+        "recommended_skus": ["SKU-RESIN-01", "SKU-MOLD-04"]
+      },
+      {
+        "name": "Option B: Metallic Geode Coaster Deluxe",
+        "price_estimate": "$66 - $84",
+        "description": "Adds the 12-Jar Metallic Mica Pigment Set for pearl, gold, and marble geode swirls.",
+        "recommended_skus": ["SKU-RESIN-01", "SKU-MOLD-04", "SKU-MICA-12"]
+      }
+    ],
+    "prep_checklist": "You will also want nitrile gloves, disposable graduated mixing cups, wooden stir sticks, a level surface, and 91% isopropyl mist for surface bubbles."
+  },
+  {
+    "id": "chunky_knit_blanket",
+    "name": "Chunky Knit Throw Blanket",
+    "keywords": ["blanket", "throw", "knit", "knitting", "crochet", "chenille", "yarn", "macrame"],
+    "summary": "Make a cozy 40x60 inch throw blanket in one weekend - either hand-knit with zero tools or structured with a jumbo 25mm hook.",
+    "options": [
+      {
+        "name": "Option A: Hand-Knit Starter Bundle (No Needles Needed)",
+        "price_estimate": "$42 - $54",
+        "description": "6 skeins of Chunky Chenille Blanket Yarn - loop directly by hand for a super plush stitch.",
+        "recommended_skus": ["SKU-YARN-08"]
+      },
+      {
+        "name": "Option B: Jumbo Crochet Throw Kit",
+        "price_estimate": "$56 - $72",
+        "description": "Pairs the 6-Skein Chenille Bundle with a 25mm Bamboo Crochet Hook & finishing yarn needle.",
+        "recommended_skus": ["SKU-YARN-08", "SKU-HOOK-02"]
+      }
+    ],
+    "prep_checklist": "Grab fabric scissors and a quiet spot for 2-3 hours - or book our Thursday Open Knit Table if you'd like live stitch coaching."
+  },
+  {
+    "id": "acrylic_canvas_painting",
+    "name": "Acrylic Canvas Painting Project",
+    "keywords": ["paint", "painting", "canvas", "acrylic", "brush", "brushes", "landscape", "portrait", "art night"],
+    "summary": "Everything needed for a textured landscape, abstract pour, or group paint night.",
+    "options": [
+      {
+        "name": "Option A: Starter Canvas & Brush Duo",
+        "price_estimate": "$34 - $44",
+        "description": "Pre-Stretched Cotton Canvas 4-Pack (16x20) + 10-Piece Taklon Synthetic Brush Set (great if you already own paints).",
+        "recommended_skus": ["SKU-CANVAS-16", "SKU-BRUSH-10"]
+      },
+      {
+        "name": "Option B: Complete 24-Color Studio Bundle",
+        "price_estimate": "$66 - $84",
+        "description": "Includes 4 Cotton Canvases, 24-Tube Heavy-Body Acrylic Paint Set, and 10-Piece Taklon Brush Set.",
+        "recommended_skus": ["SKU-CANVAS-16", "SKU-ACRYL-24", "SKU-BRUSH-10"]
+      }
+    ],
+    "prep_checklist": "Keep a water rinse jar, paper towels, apron, and palette tray handy."
+  }
+]

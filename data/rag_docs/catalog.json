@@ -1,0 +1,30 @@
+[
+  {
+    "sku": "SKU-BRAKE-01",
+    "item_name": "Ceramic Brake Pad Set",
+    "category": "Brakes",
+    "retail_price_range": "$75 - $95 (parts) / $185 - $340 installed",
+    "keywords": ["brake", "brakes", "pad", "pads", "ceramic", "squeak", "rotor"]
+  },
+  {
+    "sku": "SKU-FILTER-09",
+    "item_name": "Synthetic Oil Filter Pack",
+    "category": "Maintenance",
+    "retail_price_range": "$18 - $24 (filter) / $75 - $105 full oil service",
+    "keywords": ["oil", "filter", "synthetic", "lube", "maintenance", "change"]
+  },
+  {
+    "sku": "SKU-BATTERY-04",
+    "item_name": "AGM 12V Battery",
+    "category": "Electrical",
+    "retail_price_range": "$210 - $295 installed",
+    "keywords": ["battery", "batteries", "agm", "12v", "dead", "jump", "starter"]
+  },
+  {
+    "sku": "SKU-TIRE-17",
+    "item_name": "All-Season Radial 225/65R17",
+    "category": "Tires",
+    "retail_price_range": "$155 - $220 per tire mounted & balanced",
+    "keywords": ["tire", "tires", "radial", "225/65r17", "flat", "tread"]
+  }
+]

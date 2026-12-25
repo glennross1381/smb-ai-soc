@@ -1,0 +1,44 @@
+[
+  {
+    "id": "diy_weekend_maintenance",
+    "name": "Brake & Oil Refresh Project",
+    "keywords": ["refresh", "tune up", "tune-up", "maintenance", "weekend project", "diy", "road trip", "squeak", "brakes and oil"],
+    "summary": "Keep stopping power sharp and engine oil fresh before heavy driving.",
+    "options": [
+      {
+        "name": "Option A: Essential Fluid & Filter Tune-Up",
+        "price_estimate": "$75 - $105 installed",
+        "description": "Full synthetic oil & OEM-spec filter service with multi-point fluid top-off.",
+        "recommended_skus": ["SKU-FILTER-09"]
+      },
+      {
+        "name": "Option B: Complete Brake + Oil Refresh Bundle",
+        "price_estimate": "$260 - $445 installed",
+        "description": "Pairs Ceramic Brake Pad replacement (caliper slide lube & rotor check) with Full Synthetic Oil service.",
+        "recommended_skus": ["SKU-BRAKE-01", "SKU-FILTER-09"]
+      }
+    ],
+    "prep_checklist": "Bring wheel lock key (if equipped) and note any steering shimmy or warning lights at check-in."
+  },
+  {
+    "id": "winter_reliability_prep",
+    "name": "Seasonal Tire & Starting Power Prep",
+    "keywords": ["winter", "cold weather", "snow", "won't start", "slow crank", "road trip", "traction"],
+    "summary": "Guard against cold-morning no-starts and worn wet/snow tread.",
+    "options": [
+      {
+        "name": "Option A: Free Load Test & AGM 12V Battery Upgrade",
+        "price_estimate": "$210 - $295 installed",
+        "description": "Includes charging-system load test, terminal cleaning, and memory-saver AGM battery install.",
+        "recommended_skus": ["SKU-BATTERY-04"]
+      },
+      {
+        "name": "Option B: Full Grip & Cold-Start Package",
+        "price_estimate": "$830 - $1,175 for 4-tire set + AGM battery",
+        "description": "All-Season Radial 225/65R17 tires mounted/balanced plus new AGM 12V battery.",
+        "recommended_skus": ["SKU-TIRE-17", "SKU-BATTERY-04"]
+      }
+    ],
+    "prep_checklist": "Check your door-jamb tire size placard (e.g., 225/65R17) so we hold the right fitment."
+  }
+]

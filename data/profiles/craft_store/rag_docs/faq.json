@@ -1,0 +1,27 @@
+[
+  {
+    "id": "hours",
+    "question": "What are your craft store hours and address?",
+    "answer": "Willow & Loom Craft Studio is at 118 Maplewood Arts Row, Suite 104. We are open Tue-Sat 10:00 AM - 7:00 PM EST and Sunday 11:00 AM - 5:00 PM EST (closed Monday)."
+  },
+  {
+    "id": "project_help",
+    "question": "Can you recommend what supplies I need for a craft project?",
+    "answer": "Yes! Tell us what you want to make - such as epoxy resin coasters, a chunky knit blanket, or an acrylic canvas painting - and we will suggest Beginner and Deluxe kit options and check live shelf stock right away."
+  },
+  {
+    "id": "resin_safety",
+    "question": "What should I know before pouring epoxy resin at home?",
+    "answer": "Work in a ventilated area around 72-75°F on a level surface, wear nitrile gloves, measure Part A & Part B 1:1 by volume carefully, and allow 24 hours to cure before demolding."
+  },
+  {
+    "id": "workshops",
+    "question": "How do I reserve a workshop or studio table?",
+    "answer": "You can book a Resin Coaster Workshop, Chunky Knit Make-Along, or Acrylic Canvas Studio session directly right here and receive an SMS or email confirmation reminder."
+  },
+  {
+    "id": "returns_pickup",
+    "question": "Can I set items aside or return unopened supplies?",
+    "answer": "Yes - we hold in-stock pickup orders for 48 hours, and unopened supplies in original packaging can be exchanged or refunded within 30 days with a receipt."
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "business_name": "Willow & Loom Craft Studio",
+  "tagline": "Fine yarn, pouring resin, studio paints, and hands-on weekend craft workshops.",
+  "address": "118 Maplewood Arts Row, Suite 104",
+  "phone": "(555) 014-7730",
+  "hours": "Tuesday-Saturday 10:00 AM - 7:00 PM EST, Sunday 11:00 AM - 5:00 PM EST (Closed Monday)",
+  "about": "Willow & Loom Craft Studio is an independent neighborhood arts and maker supply shop offering curated project bundles, fine yarns, 2-part pouring epoxy resin, heavy-body studio acrylics, and guided weekend craft tables.",
+  "payment_methods": "Major credit/debit cards, Apple Pay, gift cards, and cash. Bulk educator & studio guild discounts available upon manager approval.",
+  "walk_ins": "Walk-ins are always welcome for open browsing and supply pickups; studio table seats are recommended to book ahead for Resin Pouring and Paint Night workshops.",
+  "services": [
+    {
+      "id": "resin_workshop",
+      "name": "Guided Epoxy Resin Coaster Workshop",
+      "keywords": ["resin", "coaster", "coasters", "epoxy", "pouring", "geode", "workshop"],
+      "price_range": "$55 - $75 per guest (all studio tools & aprons included)",
+      "turnaround": "90 minutes studio session (24-hour cure pickup)",
+      "details": "Learn bubble-free mixing, pigment swirling, and silicone coaster demolding with an instructor."
+    },
+    {
+      "id": "knit_table",
+      "name": "Chunky Knit Blanket Make-Along",
+      "keywords": ["blanket", "knit", "knitting", "crochet", "chenille", "yarn", "hook"],
+      "price_range": "$48 - $68 bundle + free open knit table coaching",
+      "turnaround": "2 hours Guided Lounge Session",
+      "details": "Make an ultra-soft throw blanket by hand or with a 25mm bamboo jumbo hook - zero prior experience needed."
+    },
+    {
+      "id": "paint_night",
+      "name": "Acrylic Canvas Studio Session",
+      "keywords": ["paint", "painting", "canvas", "acrylic", "brush", "brushes", "portrait", "easel"],
+      "price_range": "$38 - $65 (easel, palette, and studio cleanup included)",
+      "turnaround": "2 hours",
+      "details": "Step-by-step guided canvas painting or open studio easel reservation with our color mixing bar."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+tx_id,date,vendor,category,amount_usd,memo
+TX-2001,2026-11-10,ClearCast Polymers,Inventory Parts,520.00,Resin & hardener weekly restock
+TX-2002,2026-11-11,Maplewood Utilities,Utilities,245.80,Studio electric & kiln vent
+TX-2003,2026-11-12,ClearCast Polymers,Inventory Parts,520.00,Resin & hardener weekly restock
+TX-2004,2026-11-13,LoomCraft Mills,Inventory Parts,440.00,Chenille yarn restock
+TX-2005,2026-11-14,Unknown Offshore Media LLC,Marketing,1650.00,Unverified seasonal ad push
+TX-2006,2026-11-15,ChromaWorks Dist,Inventory Parts,310.00,Acrylic paint & brush order

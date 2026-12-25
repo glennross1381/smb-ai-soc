@@ -1,0 +1,8 @@
+tx_id,date,vendor,category,amount_usd,memo
+TX-1001,2026-11-10,Apex Auto Supply,Inventory Parts,640.00,Weekly parts replenishment
+TX-1002,2026-11-11,City Electric Co,Utilities,315.40,Shop monthly electricity
+TX-1003,2026-11-12,Apex Auto Supply,Inventory Parts,640.00,Weekly parts replenishment
+TX-1004,2026-11-12,Apex Auto Supply,Inventory Parts,640.00,Weekly parts replenishment
+TX-1005,2026-11-13,Cloudflare,Hosting & Security,25.00,Edge DNS & SSL
+TX-1006,2026-11-14,Unknown Offshore Media LLC,Marketing,1890.00,Emergency ad campaign override
+TX-1007,2026-11-15,VoltCore Wholesale,Inventory Parts,580.00,Battery restock invoice #449

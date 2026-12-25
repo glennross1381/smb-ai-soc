@@ -1,0 +1,9 @@
+date,sku,item_name,units_sold,stock_on_hand,unit_cost_usd,reorder_point,supplier
+2026-11-11,SKU-RESIN-01,Crystal Clear 2-Part Epoxy Resin (32oz Kit),7,32,18.50,15,ClearCast Polymers
+2026-11-12,SKU-MOLD-04,Silicone Hexagon Coaster Mold (4-Pack),9,6,6.25,12,MakerForm Imports
+2026-11-13,SKU-MICA-12,Metallic Mica Pigment Powder (12-Jar Set),6,0,8.90,8,PrismHue Pigments
+2026-11-14,SKU-YARN-08,Chunky Chenille Blanket Yarn (6-Skein Bundle),5,28,22.00,10,LoomCraft Mills
+2026-11-15,SKU-HOOK-02,Jumbo 25mm Bamboo Crochet Hook & Needle Kit,3,14,5.75,10,LoomCraft Mills
+2026-11-15,SKU-CANVAS-16,Pre-Stretched Cotton Canvas 16x20 (4-Pack),8,4,11.40,12,GalleryStretch Co
+2026-11-16,SKU-ACRYL-24,Heavy-Body Acrylic Studio Paint (24-Tube Set),4,18,16.80,8,ChromaWorks Dist
+2026-11-16,SKU-BRUSH-10,Taklon Golden Synthetic Brush Set (10-Piece),4,22,5.10,10,ChromaWorks Dist

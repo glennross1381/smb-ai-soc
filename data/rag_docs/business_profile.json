@@ -1,0 +1,44 @@
+{
+  "business_name": "Main Street Auto & Tire",
+  "tagline": "Honest mechanical service, tires, brakes, and preventative maintenance.",
+  "address": "420 Main Street, Suite 200",
+  "phone": "(555) 019-4820",
+  "hours": "Monday-Friday 8:00 AM - 6:00 PM EST, Saturday 9:00 AM - 2:00 PM EST (Closed Sunday)",
+  "about": "Main Street Auto & Tire is an independent neighborhood automotive shop serving passenger cars, SUVs, and light trucks. We specialize in same-day brakes, tires, synthetic oil changes, battery/charging diagnostics, and preventative maintenance - with transparent upfront estimates and a 90-day / 3,000-mile parts and labor warranty.",
+  "payment_methods": "Major credit/debit cards, Apple Pay, contactless tap, and cash. Fleet billing available upon manager approval.",
+  "walk_ins": "Walk-ins are welcome for quick battery tests, tire plugs, and oil service when bays are open, though appointments are recommended for brake jobs and tire sets.",
+  "services": [
+    {
+      "id": "brakes",
+      "name": "Brake Inspection & Ceramic Pad Replacement",
+      "keywords": ["brake", "brakes", "pad", "pads", "rotor", "rotors", "squeak", "stopping"],
+      "price_range": "$185 - $340 per axle (parts & labor estimate)",
+      "turnaround": "60 - 90 minutes",
+      "details": "Includes full caliper slide lubrication, rotor thickness measurement, ceramic brake pads, and road test."
+    },
+    {
+      "id": "oil",
+      "name": "Full Synthetic Oil & Filter Service",
+      "keywords": ["oil", "synthetic", "filter", "lube", "maintenance", "change"],
+      "price_range": "$75 - $105 (up to 5 quarts full synthetic + OEM-spec filter)",
+      "turnaround": "30 - 45 minutes",
+      "details": "Includes multi-point fluid top-off, tire pressure check, and filter inspection."
+    },
+    {
+      "id": "tires",
+      "name": "All-Season Tires, Mounting, Balancing & Rotation",
+      "keywords": ["tire", "tires", "radial", "flat", "rotation", "balance", "alignment", "tread"],
+      "price_range": "$155 - $220 per tire mounted & balanced; $35 rotation",
+      "turnaround": "45 - 90 minutes",
+      "details": "We stock popular SUV and crossover all-season radials (like 225/65R17) and include valve stems and computerized spin balancing."
+    },
+    {
+      "id": "battery",
+      "name": "AGM 12V Battery Testing & Replacement",
+      "keywords": ["battery", "batteries", "agm", "alternator", "starter", "dead", "jump", "electrical"],
+      "price_range": "$210 - $295 installed (depending on vehicle group size)",
+      "turnaround": "30 minutes",
+      "details": "Free charging-system load test before replacement, terminal cleaning, and memory-saver install."
+    }
+  ]
+}

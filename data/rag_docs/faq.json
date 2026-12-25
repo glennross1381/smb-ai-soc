@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hours",
+    "question": "What are your business hours and location?",
+    "answer": "Main Street Auto & Tire is located at 420 Main Street, Suite 200. We are open Monday-Friday 8:00 AM - 6:00 PM EST and Saturday 9:00 AM - 2:00 PM EST (closed Sunday)."
+  },
+  {
+    "id": "booking",
+    "question": "How do I book, reschedule, or cancel an appointment?",
+    "answer": "You can book or reschedule right here by sharing your preferred service, date, and time window. Rescheduling or canceling is free up to 12 hours before your appointment."
+  },
+  {
+    "id": "warranty",
+    "question": "What is your service warranty?",
+    "answer": "All repairs include our 90-day / 3,000-mile parts and labor warranty. If something we serviced needs attention, bring it right back."
+  },
+  {
+    "id": "pricing_estimates",
+    "question": "Do you provide estimates before starting work?",
+    "answer": "Yes - we always provide a clear written estimate before turning a wrench. Synthetic oil service typically runs $75-$105, ceramic brake pad service $185-$340 per axle, and installed AGM 12V batteries $210-$295."
+  },
+  {
+    "id": "walk_ins_waiting",
+    "question": "Do you accept walk-ins and is there a waiting area?",
+    "answer": "Walk-ins are welcome for battery tests, tire checks, and oil changes when a bay is open. Our lobby has free Wi-Fi, coffee, and power outlets while you wait."
+  },
+  {
+    "id": "fleet_quotes",
+    "question": "Do you service commercial or fleet vehicles?",
+    "answer": "Yes, we support local commercial vans and small business fleets with priority scheduling. Share your contact info and vehicle count and we will escalate your request to our shop manager."
+  }
+]

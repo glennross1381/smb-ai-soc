@@ -1,0 +1,58 @@
+[
+  {
+    "sku": "SKU-RESIN-01",
+    "item_name": "Crystal Clear 2-Part Epoxy Resin (32oz Kit)",
+    "category": "Resin & Casting",
+    "retail_price_range": "$34 - $42",
+    "keywords": ["resin", "epoxy", "2-part", "pouring", "clear coat"]
+  },
+  {
+    "sku": "SKU-MOLD-04",
+    "item_name": "Silicone Hexagon Coaster Mold (4-Pack)",
+    "category": "Resin & Casting",
+    "retail_price_range": "$14 - $18",
+    "keywords": ["mold", "molds", "coaster", "coasters", "silicone"]
+  },
+  {
+    "sku": "SKU-MICA-12",
+    "item_name": "Metallic Mica Pigment Powder (12-Jar Set)",
+    "category": "Pigments & Dyes",
+    "retail_price_range": "$18 - $24",
+    "keywords": ["mica", "pigment", "pigments", "shimmer", "gold", "dye", "metallic"]
+  },
+  {
+    "sku": "SKU-YARN-08",
+    "item_name": "Chunky Chenille Blanket Yarn (6-Skein Bundle)",
+    "category": "Yarn & Fiber",
+    "retail_price_range": "$42 - $54",
+    "keywords": ["yarn", "chenille", "chunky", "blanket", "throw", "knit", "skein"]
+  },
+  {
+    "sku": "SKU-HOOK-02",
+    "item_name": "Jumbo 25mm Bamboo Crochet Hook & Needle Kit",
+    "category": "Tools & Needles",
+    "retail_price_range": "$14 - $18",
+    "keywords": ["hook", "crochet", "needle", "needles", "bamboo", "25mm"]
+  },
+  {
+    "sku": "SKU-CANVAS-16",
+    "item_name": "Pre-Stretched Cotton Canvas 16x20 (4-Pack)",
+    "category": "Surfaces",
+    "retail_price_range": "$22 - $28",
+    "keywords": ["canvas", "canvases", "16x20", "stretched"]
+  },
+  {
+    "sku": "SKU-ACRYL-24",
+    "item_name": "Heavy-Body Acrylic Studio Paint (24-Tube Set)",
+    "category": "Paints",
+    "retail_price_range": "$32 - $40",
+    "keywords": ["acrylic", "paint", "paints", "pigment", "colors"]
+  },
+  {
+    "sku": "SKU-BRUSH-10",
+    "item_name": "Taklon Golden Synthetic Brush Set (10-Piece)",
+    "category": "Brushes",
+    "retail_price_range": "$12 - $16",
+    "keywords": ["brush", "brushes", "taklon"]
+  }
+]
